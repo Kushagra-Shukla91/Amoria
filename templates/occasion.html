@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fdfbf7; font-family: 'Montserrat', sans-serif; }
+        h1, h2 { font-family: 'Playfair Display', serif; color: #333; }
+        .nav-link { color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .occ-card { border: none; border-radius: 0; overflow: hidden; background: none; }
+        .occ-img { height: 400px; object-fit: cover; transition: 0.5s; filter: grayscale(20%); }
+        .occ-card:hover .occ-img { transform: scale(1.03); filter: grayscale(0%); }
+        .btn-outline-dark { border-radius: 0; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/" style="letter-spacing: 4px;">AMORIA BLISS</a>
+        <div class="ms-auto">
+            <a class="nav-link d-inline px-3 active" href="/occasions">Occasions</a>
+            <a class="nav-link d-inline px-3" href="/builder">Builder</a>
+            <a class="nav-link d-inline px-3" href="/contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <h1 class="text-center mb-5">Shop by Occasion</h1>
+    <div class="row g-5">
+        {% for o in occasions %}
+        <div class="col-md-6">
+            <div class="card occ-card">
+                <img src="{{ o.Image_URL }}" class="occ-img">
+                <div class="card-body px-0">
+                    <h2 class="h4">{{ o.Occasion_Name }}</h2>
+                    <p class="text-muted small">{{ o.Description }}</p>
+                    <a href="/builder" class="btn btn-outline-dark">Explore Collection</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

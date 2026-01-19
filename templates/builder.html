@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fdfbf7; font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: #333; }
+        .nav-link { color: #555; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .card { border: none; border-radius: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; }
+        .card:hover { transform: translateY(-5px); }
+        .selected-card { border: 2px solid #C5A059 !important; }
+        .btn-gold { background-color: #C5A059; color: white; border-radius: 0; padding: 10px 25px; }
+        .sticky-total { position: fixed; bottom: 0; width: 100%; background: white; padding: 20px; border-top: 1px solid #eee; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+    <div class="container text-center">
+        <a class="navbar-brand mx-auto fw-bold" href="/" style="letter-spacing: 4px;">AMORIA BLISS</a>
+    </div>
+</nav>
+
+<div class="container my-5 pb-5">
+    <h1 class="text-center mb-5">Curate Your Hamper</h1>
+
+    <h3 class="mt-5 mb-4">01. Select a Base</h3>
+    <div class="row g-4">
+        {% for b in baskets %}
+        <div class="col-md-4">
+            <div class="card p-3 text-center basket-card" onclick="selectSingle(this, 'basket', {{ b.Price }})">
+                <img src="{{ b.Image_URL }}" class="card-img-top mb-3" style="height:200px; object-fit:cover;">
+                <h5>{{ b.Item_Name }}</h5>
+                <p class="text-muted">₹{{ b.Price }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="mt-5 mb-4">02. Select a Scent</h3>
+    <div class="row g-4">
+        {% for c in candles %}
+        <div class="col-md-4">
+            <div class="card p-3 text-center candle-card" onclick="selectSingle(this, 'candle', {{ c.Price }})">
+                <img src="{{ c.Image_URL }}" class="card-img-top mb-3" style="height:200px; object-fit:cover;">
+                <h5>{{ c.Item_Name }}</h5>
+                <p class="text-muted">₹{{ c.Price }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="mt-5 mb-4">03. Add Treats</h3>
+    <div class="row g-4 mb-5">
+        {% for g in goodies %}
+        <div class="col-md-3">
+            <div class="card p-3 text-center goodie-card" onclick="toggleMultiple(this, {{ g.Price }})">
+                <img src="{{ g.Image_URL }}" class="card-img-top mb-2" style="height:120px; object-fit:cover;">
+                <h6>{{ g.Item_Name }}</h6>
+                <p class="small text-muted">+₹{{ g.Price }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="sticky-total">
+    <div class="container d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Estimated Total: <span class="fw-bold" id="total-display">₹0</span></h4>
+        <button class="btn btn-gold" onclick="alert('Proceeding to checkout...')">Review Order</button>
+    </div>
+</div>
+
+<script>
+    let basketPrice = 0;
+    let candlePrice = 0;
+    let extrasPrice = 0;
+
+    function selectSingle(element, type, price) {
+        let cards = document.querySelectorAll('.' + type + '-card');
+        cards.forEach(c => c.classList.remove('selected-card'));
+        element.classList.add('selected-card');
+        
+        if(type === 'basket') basketPrice = price;
+        if(type === 'candle') candlePrice = price;
+        updateUI();
+    }
+
+    function toggleMultiple(element, price) {
+        if(element.classList.contains('selected-card')) {
+            element.classList.remove('selected-card');
+            extrasPrice -= price;
+        } else {
+            element.classList.add('selected-card');
+            extrasPrice += price;
+        }
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('total-display').innerText = '₹' + (basketPrice + candlePrice + extrasPrice);
+    }
+</script>
+
+</body>
+</html>

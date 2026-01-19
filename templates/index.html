@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #fdfbf7; font-family: 'Montserrat', sans-serif; }
+        .hero { height: 70vh; background: url('{{ content.Hero_Image_URL }}') center/cover; display: flex; align-items: center; justify-content: center; color: white; }
+        .hero-overlay { background: rgba(0,0,0,0.3); padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white p-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">AMORIA BLISS</a>
+            <div class="ms-auto">
+                <a class="nav-link d-inline px-3" href="/occasions">Occasions</a>
+                <a class="nav-link d-inline px-3" href="/builder">Builder</a>
+                <a class="nav-link d-inline px-3" href="/contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-overlay">
+            <h1 class="display-2">{{ content.Welcome_Title }}</h1>
+            <p class="lead">{{ content.Subtext }}</p>
+            <a href="/builder" class="btn btn-light btn-lg mt-3">Curate Now</a>
+        </div>
+    </div>
+</body>
+</html>
